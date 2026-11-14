@@ -22,6 +22,7 @@ I build spec-first. Every repo I own has a `SPEC.md` at the root, and I work wit
 
 | Project | What it is | Stack |
 |---|---|---|
+| [**Hardware**](https://github.com/itsnicoramos/HardwareAgents) | Experimental agent harness: Claude agents that write, flash and verify Arduino UNO R4 firmware on real hardware. | c++/python | 
 | [**ProofLab**](https://github.com/itsnicoramos/ProofLab) | Checks your Book of Proof work line by line with SymPy and written rules, never AI. Get a problem or practice test right and you earn XP toward a daily goal, a streak and levels; get it wrong and you try again, at no cost. [Try it](https://prooflab-ruby.vercel.app) | Next.js, TypeScript, FastAPI, SymPy |
 | [**hardware-bringup**](https://github.com/itsnicoramos/Spec-to-ship) | A Claude Code skill that stops coding agents from claiming hardware works when they've never seen it. Host-tested logic, bench cards for the human, and a phone console for logging readings. In use on a 4-DOF Arduino arm. | Claude Code, Next.js, TypeScript, Supabase |
 | [**CyberBank**](https://github.com/itsnicoramos/CyberBank) | A banking simulator: a dependency-free C++ engine with salted SHA-256 PIN hashing (written from scratch) and pluggable storage, plus a zero-dependency Node web client. | C++11, SQLite, Node.js |
