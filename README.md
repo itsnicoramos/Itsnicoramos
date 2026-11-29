@@ -1,7 +1,19 @@
-<h1 align="center">Hey, I'm Nico 👋</h1> 
-From Computer Science to Computer Engineering student | Embedded Systems • Robotics | Building hardware & software projects
+# Hey, I'm Nico 👋
 
-Passionate about both hardware, software and AI, with a growing interesting embedded system and robotics
+```text
+$ fastfetch
+
+      │ │ │ │       nico@itsnicoramos
+    ┌─┴─┴─┴─┴─┐     ──────────────────────────────────────
+  ──┤         ├──   Path ...... Computer Science → Computer Engineering
+  ──┤  N I C O├──   Focus ..... Embedded systems, robotics, AI
+  ──┤         ├──   Bench ..... Arduino UNO R4 · 4-DOF robotic arm
+    └─┬─┬─┬─┬─┘     Code ...... C++, Python, TypeScript, Swift, JavaScript
+      │ │ │ │       Tools ..... VS Code, Claude Code, Codex
+                    Web ....... itsnico.dev
+```
+
+I build spec-first. I start with a `SPEC.md`, then plan, build, test, and review with Claude. For my Arduino projects, that last step takes me back to the bench to see what the hardware actually does.
 
 <p align="center">
   <a href="https://itsnico.dev"><img src="https://img.shields.io/badge/itsnico.dev-000000?style=for-the-badge&logo=googlechrome&logoColor=white" /></a>
@@ -13,10 +25,6 @@ Passionate about both hardware, software and AI, with a growing interesting embe
 </p>
 
 ---
-
-### 🚀 What I'm building
-
-I build spec-first. Every repo I own has a `SPEC.md` at the root, and I work with Claude through a plan, build, test, review loop to turn specs into shipped code.
 
 ### 🛠️ Featured projects
 
@@ -46,7 +54,7 @@ I build spec-first. Every repo I own has a `SPEC.md` at the root, and I work wit
 
 ### ⚡ A bit more
 
-- 🔌 Tinkering with an Arduino Uno R4 WiFi and building whatever comes in mind 
+- 🔌 Tinkering with an Arduino UNO R4 WiFi 
 - 🌍 I speak English, Italian, Spanish and Japanese
 - 📫 Reach me at [itsnicoramos@gmail.com](mailto:itsnicoramos@gmail.com)
   
