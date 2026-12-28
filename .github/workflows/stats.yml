@@ -1,0 +1,56 @@
+name: Update terminal stats
+
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [terminal.svg, .github/workflows/stats.yml]
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Refresh numbers in terminal.svg
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LOGIN: ${{ github.repository_owner }}
+        run: |
+          gh api graphql -f login="$LOGIN" -f query='
+            query($login: String!) {
+              user(login: $login) {
+                followers { totalCount }
+                repositories(first: 100, ownerAffiliations: OWNER, privacy: PUBLIC, isFork: false) {
+                  totalCount
+                  nodes { stargazerCount }
+                }
+                contributionsCollection { contributionCalendar { totalContributions } }
+              }
+            }' > /tmp/stats.json
+          python3 - <<'PY'
+          import json, re
+          u = json.load(open("/tmp/stats.json"))["data"]["user"]
+          stats = {
+              "repos": u["repositories"]["totalCount"],
+              "stars": sum(r["stargazerCount"] for r in u["repositories"]["nodes"]),
+              "followers": u["followers"]["totalCount"],
+              "contributions": u["contributionsCollection"]["contributionCalendar"]["totalContributions"],
+          }
+          svg = open("terminal.svg", encoding="utf-8").read()
+          for key, value in stats.items():
+              svg, n = re.subn(rf'(id="s-{key}">)[^<]*', rf"\g<1>{value:,}", svg)
+              assert n == 1, f"s-{key} not found in terminal.svg"
+          open("terminal.svg", "w", encoding="utf-8").write(svg)
+          PY
+      - name: Commit if changed
+        run: |
+          git diff --quiet terminal.svg && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Update terminal stats"
+          git push
