@@ -33,5 +33,4 @@ I build spec-first. I start with a `SPEC.md`, then plan, build, test, and review
 
 - 🔌 Tinkering with an Arduino UNO R4 WiFi 
 - 🌍 I speak English, Italian, Spanish and Japanese
-- 📫 Reach me at [itsnicoramos@gmail.com]
-(mailto:itsnicoramos@gmail.com)
+- 📫 Reach me at [itsnicoramos@gmail.com](mailto:itsnicoramos@gmail.com)
